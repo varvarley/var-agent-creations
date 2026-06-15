@@ -23,6 +23,21 @@ A daily intelligence agent that monitors 15+ RSS feeds across tech news, AI outl
 
 **Tech stack:** Python, Anthropic SDK, feedparser, Discord webhooks
 
+### Utah Job Scout — Job Search Agent
+`job-agent-spec.md`
+
+An autonomous job search agent that runs on a 48-hour schedule. It scrapes BuiltInUtah.com and a curated list of 45+ Utah tech company career pages, deduplicates against a 6-month rolling log, tiers every new listing into Good / Better / Best based on role fit, company culture signals, AI adoption, and compensation, then drops a structured report to a local folder and a summary to Discord.
+
+**What it does:**
+- Scrapes BuiltInUtah and 45+ target company career pages for Data Analytics, Information Systems, and AI roles
+- Deduplicates against a 6-month seen-jobs log so the same listing never surfaces twice
+- Scores each listing across 4 dimensions and assigns it to a tier: Good, Better, or Best
+- Writes a full markdown report with tier reasoning for each job to a `potentials/` folder
+- Posts a brief summary to Discord after every run — including empty runs
+- Accepts an optional `--location` flag to search outside Utah
+
+**Tech stack:** Python, Anthropic SDK, Playwright (for JS-rendered career pages), Discord webhooks
+
 ---
 
 ## How I Build Agents
@@ -53,6 +68,7 @@ This has become the consistent starting point for every agent I build. The outpu
 AGENTS/
 ├── agent-architect-prompt.md    # Interview template for designing agents
 ├── VAR2-D2-agent-spec.md        # Complete spec for the AI Opportunity Scout
+├── job-agent-spec.md            # Complete spec for the Utah Job Scout
 └── README.md
 ```
 
